@@ -319,7 +319,7 @@
     </div>
 
     <p class="message" id="guest-message">
-      Bil trân trọng mời <strong>Un</strong> đến tham dự tiệc sinh nhật của Bil. Cùng ăn ngon, trò chuyện và lưu lại những kỷ niệm thật vui nhé!
+      Bil trân trọng mời <strong>Un</strong> đến tham dự tiệc sinh nhật của Bil. Cùng ăn ngon, nhiều chuyện và lưu lại những kỷ nịm zui ẻ nhé!
     </p>
 
     <div class="countdown">
@@ -332,7 +332,7 @@
     <div class="info-grid">
       <div class="info-box">
         <div class="info-title">📅 THỜI GIAN</div>
-        <div class="info-main">18:30</div>
+        <div class="info-main">18:00</div>
         <div class="info-sub">Ngày 03/01/2027</div>
       </div>
       <div class="info-box">
@@ -347,8 +347,8 @@
     </a>
 
     <div class="rsvp-group">
-      <button class="btn-rsvp btn-pink" onclick="handleRSVP('pink')">💖 Chắc chắn sẽ đến!</button>
-      <button class="btn-rsvp btn-mint" onclick="handleRSVP('alt')">✨ cũng là chắn chắn sẽ đến nhưng màu khác</button>
+      <button class="btn-rsvp btn-pink" onclick="handleRSVP('pink')">💖 Chắc chắn rồi cu !</button>
+      <button class="btn-rsvp btn-mint" onclick="handleRSVP('alt')">✨ cũng là chắn chắn rồi cu nhưng màu khác</button>
     </div>
     <div class="rsvp-status" id="rsvp-status"></div>
 
@@ -390,7 +390,7 @@
     const params = new URLSearchParams(window.location.search);
     if (params.get('guest') === 'bin') setGuest('bin');
 
-    // Đếm ngược tới 18:30 ngày 03/01/2027 (giờ VN +07:00)
+    // Đếm ngược tới 18:00 ngày 03/01/2027 (giờ VN +07:00)
     const targetTime = new Date('2027-01-03T18:30:00+07:00').getTime();
     function updateCountdown() {
       const now = Date.now();
@@ -412,10 +412,10 @@
       const name = guests[currentGuest].name;
       const status = document.getElementById('rsvp-status');
       if (mode === 'pink') {
-        status.textContent = `Yay! Bil đã ghi nhận ${name} chắc chắn sẽ đến nhé! 💖`;
+        status.textContent = `Yay! Bil đã ghi nhận ${name} chắc chắn rồi cu! 💖`;
         launchConfetti(['#FF8FAB', '#FFB3C6', '#FFCCD5', '#FFFFFF', '#E55B82']);
       } else {
-        status.textContent = `Chốt kèo luôn! ${name} cũng chắc chắn sẽ đến (phiên bản màu khác) 🎉`;
+        status.textContent = `Chốt kèo luôn! ${name} cũng chắc chắn rồi cu (phiên bản màu khác) 🎉`;
         launchConfetti(['#56CFE1', '#B8C0FF', '#FFD166', '#80ED99', '#FF8FAB']);
       }
     }
