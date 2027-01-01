@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp mời sinh nhật của Bil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Pacifico&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(160deg, #FFF0F5 0%, #FFE4EE 50%, #FFD6E5 100%);
+      color: #6E2B3E;
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .switcher {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 6px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(214, 112, 146, 0.18);
+    }
+    .switcher button {
+      border: none;
+      background: transparent;
+      color: #8C3B54;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .switcher button.active {
+      background: linear-gradient(135deg, #FF8FAB, #F4729A);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(244, 114, 154, 0.35);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: #FFF9FB;
+      border: 3px dashed #F4A7B9;
+      border-radius: 28px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 18px 40px rgba(180, 82, 115, 0.18);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #FFE4EE;
+      color: #B84266;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 32px;
+      color: #C44569;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 16px;
+      font-weight: 700;
+      color: #8C3B54;
+      margin-bottom: 12px;
+    }
+
+    /* Bé mèo trắng chibi */
+    .cat-wrap {
+      width: 190px;
+      margin: 4px auto 12px;
+      animation: floatCat 3.2s ease-in-out infinite;
+    }
+    @keyframes floatCat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .message {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #6E2B3E;
+      margin: 0 auto 18px;
+      max-width: 390px;
+    }
+    .message strong { color: #C44569; }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .cd-box {
+      background: #FFEBF2;
+      border: 1.5px solid #F7BDD0;
+      border-radius: 14px;
+      padding: 10px 4px;
+    }
+    .cd-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: #C44569;
+    }
+    .cd-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #8C3B54;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .info-box {
+      background: #FFF0F5;
+      border: 2px dashed #F4A7B9;
+      border-radius: 18px;
+      padding: 12px 10px;
+    }
+    .info-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #B84266;
+      margin-bottom: 4px;
+    }
+    .info-main {
+      font-size: 15px;
+      font-weight: 700;
+      color: #6E2B3E;
+      line-height: 1.35;
+    }
+    .info-sub {
+      font-size: 12px;
+      color: #8C3B54;
+      margin-top: 2px;
+    }
+
+    .map-link {
+      display: inline-block;
+      color: #C44569;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-bottom: 18px;
+      border-bottom: 1.5px dashed #F4729A;
+      padding-bottom: 2px;
+    }
+
+    .rsvp-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn-rsvp {
+      border: none;
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      color: #fff;
+    }
+    .btn-rsvp:active { transform: scale(0.97); }
+    .btn-pink {
+      background: linear-gradient(135deg, #FF8FAB, #E55B82);
+      box-shadow: 0 6px 16px rgba(229, 91, 130, 0.3);
+    }
+    .btn-mint {
+      background: linear-gradient(135deg, #56CFE1, #4EA8DE);
+      box-shadow: 0 6px 16px rgba(78, 168, 222, 0.3);
+    }
+
+    .rsvp-status {
+      min-height: 22px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #B84266;
+      margin-bottom: 16px;
+    }
+
+    .wish-section {
+      border-top: 2px dashed #F7C6D5;
+      padding-top: 16px;
+      text-align: left;
+    }
+    .wish-section h3 {
+      font-size: 15px;
+      color: #B84266;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .wish-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .wish-form input {
+      flex: 1;
+      border: 1.5px solid #F4A7B9;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: #6E2B3E;
+      outline: none;
+    }
+    .wish-form button {
+      border: none;
+      background: #F4729A;
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .wish-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .wish-list li {
+      background: #FFF0F5;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      color: #6E2B3E;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="switcher">
+    <button id="btn-un" class="active" onclick="setGuest('un')">Gửi Un</button>
+    <button id="btn-bin" onclick="setGuest('bin')">Gửi Bìn</button>
+  </div>
+
+  <div class="card">
+    <div class="badge">💌 Thiệp mời Birthday Party</div>
+    <h1>Sinh nhật của Bil</h1>
+    <div class="subtitle" id="guest-greeting">Thân gửi: Un 💕</div>
+
+    <!-- Mèo trắng chibi đội nón sinh nhật hồng chấm bi -->
+    <div class="cat-wrap">
+      <svg viewBox="0 0 220 165" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Đuôi -->
+        <path d="M168 128 Q198 118 196 135 Q194 146 172 142" fill="#B59E94" stroke="#8C6D62" stroke-width="2" stroke-linecap="round"/>
+        <!-- Thân mèo nằm úp -->
+        <ellipse cx="112" cy="120" rx="64" ry="30" fill="#FFFFFF" stroke="#F0CCD6" stroke-width="2.5"/>
+        <!-- Tai trái & phải -->
+        <path d="M68 82 L60 44 L94 66 Z" fill="#FFFFFF" stroke="#F0CCD6" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M72 74 L67 52 L87 66 Z" fill="#FFD1DC"/>
+        <path d="M148 82 L156 44 L122 66 Z" fill="#FFFFFF" stroke="#F0CCD6" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M144 74 L149 52 L129 66 Z" fill="#FFD1DC"/>
+        <!-- Đầu -->
+        <ellipse cx="108" cy="96" rx="46" ry="36" fill="#FFFFFF" stroke="#F0CCD6" stroke-width="2.5"/>
+        <!-- Nón sinh nhật hồng chấm bi -->
+        <path d="M88 64 L108 18 L128 64 Z" fill="#FF9EB5" stroke="#E06C88" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="108" cy="36" r="3" fill="#FFF"/>
+        <circle cx="99" cy="52" r="3.2" fill="#FFF"/>
+        <circle cx="117" cy="51" r="3.2" fill="#FFF"/>
+        <circle cx="108" cy="16" r="6" fill="#FFF0F5" stroke="#E06C88" stroke-width="1.5"/>
+        <!-- Mắt cười ^ ^ -->
+        <path d="M82 95 Q90 85 98 95" fill="none" stroke="#6E2B3E" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M118 95 Q126 85 134 95" fill="none" stroke="#6E2B3E" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- Má hồng -->
+        <ellipse cx="78" cy="105" rx="8" ry="4.5" fill="#FFB3C6" opacity="0.7"/>
+        <ellipse cx="138" cy="105" rx="8" ry="4.5" fill="#FFB3C6" opacity="0.7"/>
+        <!-- Mũi & miệng -->
+        <path d="M105 101 Q108 104 111 101" fill="none" stroke="#E06C88" stroke-width="2" stroke-linecap="round"/>
+        <path d="M101 106 Q108 112 115 106" fill="none" stroke="#6E2B3E" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Chân trước -->
+        <ellipse cx="82" cy="136" rx="14" ry="8" fill="#FFFFFF" stroke="#F0CCD6" stroke-width="2"/>
+        <ellipse cx="134" cy="136" rx="14" ry="8" fill="#FFFFFF" stroke="#F0CCD6" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <p class="message" id="guest-message">
+      Bil trân trọng mời <strong>Un</strong> đến tham dự tiệc sinh nhật của Bil. Cùng ăn ngon, trò chuyện và lưu lại những kỷ niệm thật vui nhé!
+    </p>
+
+    <div class="countdown">
+      <div class="cd-box"><div class="cd-num" id="cd-days">00</div><div class="cd-label">Ngày</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-hours">00</div><div class="cd-label">Giờ</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-mins">00</div><div class="cd-label">Phút</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-label">Giây</div></div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <div class="info-title">📅 THỜI GIAN</div>
+        <div class="info-main">18:30</div>
+        <div class="info-sub">Ngày 03/01/2027</div>
+      </div>
+      <div class="info-box">
+        <div class="info-title">📍 ĐỊA ĐIỂM</div>
+        <div class="info-main">No nê pasta</div>
+        <div class="info-sub">48 Nguyễn Văn Mai, Q3, TPHCM</div>
+      </div>
+    </div>
+
+    <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=No+ne+pasta+48+Nguyen+Van+Mai+Quan+3+TPHCM" target="_blank" rel="noopener">
+      🗺️ Mở chỉ đường Google Maps
+    </a>
+
+    <div class="rsvp-group">
+      <button class="btn-rsvp btn-pink" onclick="handleRSVP('pink')">💖 Chắc chắn sẽ đến!</button>
+      <button class="btn-rsvp btn-mint" onclick="handleRSVP('alt')">✨ cũng là chắn chắn sẽ đến nhưng màu khác</button>
+    </div>
+    <div class="rsvp-status" id="rsvp-status"></div>
+
+    <div class="wish-section">
+      <h3>🎀 Gửi lời chúc cho Bil</h3>
+      <form class="wish-form" onsubmit="addWish(event)">
+        <input type="text" id="wish-input" placeholder="Nhập lời chúc dễ thương..." required />
+        <button type="submit">Gửi</button>
+      </form>
+      <ul class="wish-list" id="wish-list"></ul>
+    </div>
+  </div>
+
+  <script>
+    const guests = {
+      un: {
+        name: 'Un',
+        greeting: 'Thân gửi: Un 💕',
+        message: 'Bil trân trọng mời <strong>Un</strong> đến tham dự tiệc sinh nhật của Bil. Cùng ăn ngon, trò chuyện và lưu lại những kỷ niệm thật vui nhé!'
+      },
+      bin: {
+        name: 'Bìn',
+        greeting: 'Thân gửi: Bìn 💕',
+        message: 'Bil trân trọng mời <strong>Bìn</strong> đến tham dự tiệc sinh nhật của Bil. Cùng ăn ngon, trò chuyện và lưu lại những kỷ niệm thật vui nhé!'
+      }
+    };
+
+    let currentGuest = 'un';
+
+    function setGuest(key) {
+      if (!guests[key]) key = 'un';
+      currentGuest = key;
+      document.getElementById('btn-un').classList.toggle('active', key === 'un');
+      document.getElementById('btn-bin').classList.toggle('active', key === 'bin');
+      document.getElementById('guest-greeting').textContent = guests[key].greeting;
+      document.getElementById('guest-message').innerHTML = guests[key].message;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('guest') === 'bin') setGuest('bin');
+
+    // Đếm ngược tới 18:30 ngày 03/01/2027 (giờ VN +07:00)
+    const targetTime = new Date('2027-01-03T18:30:00+07:00').getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetTime - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // RSVP + Confetti tự viết (không cần mạng vẫn chạy)
+    function handleRSVP(mode) {
+      const name = guests[currentGuest].name;
+      const status = document.getElementById('rsvp-status');
+      if (mode === 'pink') {
+        status.textContent = `Yay! Bil đã ghi nhận ${name} chắc chắn sẽ đến nhé! 💖`;
+        launchConfetti(['#FF8FAB', '#FFB3C6', '#FFCCD5', '#FFFFFF', '#E55B82']);
+      } else {
+        status.textContent = `Chốt kèo luôn! ${name} cũng chắc chắn sẽ đến (phiên bản màu khác) 🎉`;
+        launchConfetti(['#56CFE1', '#B8C0FF', '#FFD166', '#80ED99', '#FF8FAB']);
+      }
+    }
+
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let pieces = [];
+    let animId = null;
+
+    function launchConfetti(colors) {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        r: 5 + Math.random() * 5,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 10
+      }));
+      if (animId) cancelAnimationFrame(animId);
+      drawConfetti();
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+        ctx.restore();
+      });
+      pieces = pieces.filter(p => p.y < canvas.height + 20);
+      if (pieces.length > 0) animId = requestAnimationFrame(drawConfetti);
+    }
+
+    // Lưu lời chúc vào localStorage
+    const STORAGE_KEY = 'bil_birthday_wishes_2027';
+    function loadWishes() {
+      const list = document.getElementById('wish-list');
+      list.innerHTML = '';
+      const wishes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      wishes.forEach(w => {
+        const li = document.createElement('li');
+        li.textContent = `${w.from}: ${w.text}`;
+        list.appendChild(li);
+      });
+    }
+    function addWish(e) {
+      e.preventDefault();
+      const input = document.getElementById('wish-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const wishes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      wishes.unshift({ from: guests[currentGuest].name, text });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+      input.value = '';
+      loadWishes();
+    }
+    loadWishes();
+  </script>
+</body>
+</html>
